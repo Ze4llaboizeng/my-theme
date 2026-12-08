@@ -1,0 +1,40 @@
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    body:not(.reduced-motion) #top-settings-holder .drawer-icon:hover {
+        transform: translateY(-2px) rotate(-2deg);
+        background-color: #fffdf6;
+    }
+
+    body:not(.reduced-motion) #chat .mes:not(.smallSysMes) .avatar:hover {
+        transform: rotate(0deg);
+    }
+}
+
+@media (hover: hover) {
+    #chat .mes :is(.mes_button, .mes_edit_buttons .menu_button):hover {
+        color: #2e4c3b;
+        background-color: #eadbbf;
+        opacity: 1;
+    }
+
+    #send_form :is(#options_button, #extensionsMenuButton, #mes_continue,
+        #mes_impersonate, #send_but, #mes_stop):hover {
+        background-color: #ecdbb8;
+        filter: none;
+    }
+}
+
+body.reduced-motion #top-settings-holder .drawer-icon,
+body.reduced-motion #chat .mes .avatar,
+body.reduced-motion #send_form :is(#send_but, #mes_stop) {
+    transition: none;
+    animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #top-settings-holder .drawer-icon,
+    #chat .mes .avatar,
+    #send_form :is(#send_but, #mes_stop) {
+        transition: none;
+        animation: none;
+    }
+}

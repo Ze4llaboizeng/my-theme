@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>School Co-op V2 · ลองเข้าร้าน</title>
+  <style>
+    @font-face{font-family:PreviewCoop;src:url('../BaiJamjuree-Regular.woff2') format('woff2');font-display:swap}
+    *{box-sizing:border-box}body{margin:0;background:#e4e7dc;color:#493a30;font-family:PreviewCoop,Tahoma,sans-serif}header{min-height:72px;background:#fffaf0;border-bottom:1px solid #cfc3ae;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}h1{font-size:18px;margin:0;letter-spacing:.01em}p{font-size:12px;margin:2px 0 0;color:#74675c}.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}label{font-size:12px;display:flex;align-items:center;gap:5px}select,button{font:inherit;font-size:13px;border:1px solid #cfc3ae;border-radius:8px;background:#fffdf7;color:#493a30;padding:7px 10px;cursor:pointer}button:hover{background:#e5eddf}button:focus-visible,select:focus-visible{outline:3px solid #456653;outline-offset:2px}main{display:flex;align-items:start;justify-content:center;padding:0;min-height:calc(100dvh - 74px)}iframe{width:100%;height:calc(100dvh - 74px);border:0;display:block;background:#e5ebdb}.mobile-frame{width:390px!important;height:844px;max-height:calc(100dvh - 104px);margin:16px auto;border:1px solid #c8bea9;box-shadow:0 12px 38px #493a3020;border-radius:24px}.narrow-frame{width:320px!important;height:740px;max-height:calc(100dvh - 104px);margin:16px auto;border:1px solid #c8bea9;box-shadow:0 12px 38px #493a3020;border-radius:22px}@media(max-width:650px){header{padding:10px 12px;gap:8px}h1{font-size:16px}.controls{gap:5px}select,button{font-size:12px;padding:6px}iframe{height:calc(100dvh - 132px)}label{font-size:11px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div><h1>School Co-op V2 · ลองเข้าร้าน</h1><p>พรีวิวธีมด้วยบทสนทนาจำลอง · ไม่มีการเชื่อมต่อ AI</p></div>
+    <div class="controls" aria-label="ตัวเลือกพรีวิว">
+      <label>หน้าจอ <select id="viewport"><option value="desktop">เต็มหน้าจอ</option><option value="mobile">มือถือ 390px</option><option value="narrow">จอเล็ก 320px</option></select></label>
+      <label>สถานะ <select id="status"><option value="idle">พร้อมคุย</option><option value="generating">กำลังตอบ</option><option value="offline">ออฟไลน์</option></select></label>
+      <button id="focus" type="button">โหมดอ่าน</button>
+      <button id="stress" type="button" aria-pressed="false">ข้อความยาว</button>
+    </div>
+  </header>
+  <main><iframe id="surface" src="./surface.html" title="พรีวิว School Co-op V2" sandbox="allow-scripts allow-same-origin"></iframe></main>
+  <script>
+    const surface=document.getElementById('surface');
+    const send=(action,value)=>surface.contentWindow.postMessage({source:'school-coop-preview',action,value},location.origin);
+    document.getElementById('viewport').addEventListener('change',event=>{surface.className=event.target.value==='mobile'?'mobile-frame':event.target.value==='narrow'?'narrow-frame':'';});
+    document.getElementById('status').addEventListener('change',event=>send('status',event.target.value));
+    document.getElementById('focus').addEventListener('click',()=>send('focus'));
+    document.getElementById('stress').addEventListener('click',event=>{const enabled=event.target.getAttribute('aria-pressed')!=='true';event.target.setAttribute('aria-pressed',String(enabled));send('stress',enabled);});
+  </script>
+</body>
+</html>

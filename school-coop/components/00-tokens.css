@@ -1,0 +1,39 @@
+/* School Co-op V2 · one small shop, a whole shelf of stories.
+ * The build replaces asset placeholders with pinned URLs or embedded bytes.
+ * Native font scaling, visibility and message structure remain in charge.
+ */
+@font-face {
+    font-family: CoopV2;
+    src: url("__ASSET_BASE__/BaiJamjuree-Regular.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+:root {
+    --coop-theme-active: 1;
+    --coop-font: CoopV2, "Bai Jamjuree", "Leelawadee UI", Tahoma, sans-serif;
+    --coop-ink: #493a30;
+    --coop-muted: #74675c;
+    --coop-paper: #fffaf0;
+    --coop-paper-bright: #fffdf6;
+    --coop-panel: #f8f2e5;
+    --coop-wall-color: #e5ebdb;
+    --coop-green: #456653;
+    --coop-green-soft: #e5eddf;
+    --coop-pink: #a95162;
+    --coop-pink-soft: #f5ded7;
+    --coop-honey: #d7ab5c;
+    --coop-line: #c5b59b;
+    --coop-focus: #8f422e;
+    --coop-rule: rgba(96, 122, 97, .12);
+    --coop-shadow: 0 3px 0 rgba(91, 72, 49, .06), 0 8px 24px rgba(91, 72, 49, .04);
+    --coop-wall: url("__ASSET_BASE__/notebook-wall.webp");
+    --coop-counter: url("__ASSET_BASE__/cat-counter.webp");
+    --coop-icons: url("__ASSET_BASE__/stationery-icons.webp");
+    --mainFontFamily: var(--coop-font);
+    --topBarBlockSize: 62px;
+    --topBarIconSize: 22px;
+    --interactable-outline-color: var(--coop-focus);
+    --interactable-outline-color-faint: #a9516280;
+}

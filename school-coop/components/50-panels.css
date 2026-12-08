@@ -1,0 +1,88 @@
+/* Consistent paper surfaces for native drawers, dialogs and extension settings. */
+:is(.drawer-content, .popup, #options, #extensionsMenu, #character_popup) {
+    color: var(--coop-ink);
+    background-color: var(--coop-panel);
+    border-color: var(--coop-line);
+    text-shadow: none;
+    scrollbar-color: #a99b80 var(--coop-panel);
+}
+
+:is(.standoutHeader, .inline-drawer-header, .completion_prompt_manager_header) {
+    color: var(--coop-green);
+    background-color: #e4e9d8;
+    border-radius: 5px;
+    text-shadow: none;
+}
+
+#user-settings-block h4 {
+    padding: 8px 10px;
+    color: var(--coop-green);
+    background-color: #e4e9d8;
+    border-inline-start: 3px solid #839677;
+    border-radius: 0 4px 4px 0;
+}
+
+:is(.drawer-content, .popup, #character_popup) small {
+    color: var(--coop-muted);
+}
+
+:is(textarea, select, input:not([type]), input[type="text"], input[type="search"],
+    input[type="password"], input[type="number"], input[type="email"],
+    input[type="url"], input[type="tel"]) {
+    color-scheme: light;
+    color: var(--coop-ink);
+    background-color: var(--coop-paper-bright);
+    border-color: #b6a48a;
+    border-radius: 5px;
+    font-family: var(--coop-font);
+}
+
+:is(input, textarea)::placeholder { color: #796858; opacity: 1; }
+:is(input, textarea, select):disabled { color: #827464; background-color: #eae3d4; }
+:is(input[type="checkbox"], input[type="radio"], input[type="range"]) { accent-color: var(--coop-green); }
+select option { color: var(--coop-ink); background-color: var(--coop-paper); }
+
+:is(.drawer-content, .popup, #options, #character_popup) .menu_button,
+.select2-selection,
+.select2-dropdown {
+    color: var(--coop-ink);
+    background-color: var(--coop-paper);
+    border-color: #b9aa8c;
+    border-radius: 5px;
+    text-shadow: none;
+}
+
+.select2-container .select2-selection__choice {
+    color: var(--coop-green);
+    background: #e1e8d8;
+    border-color: #a4b08f;
+}
+
+.select2-container .select2-selection__choice__remove {
+    color: var(--coop-ink);
+    background: #eee0c8;
+    border-color: #b6a48a;
+}
+
+.select2-results .select2-results__option--highlighted.select2-results__option--selectable {
+    color: var(--coop-ink);
+    background: #e1e8d8;
+}
+
+.select2_choice_clickable_buttonstyle + span.select2-container .select2-selection__choice__display {
+    color: var(--coop-green);
+    background: transparent;
+}
+
+#character_popup textarea.text_pole,
+textarea.maximized_textarea {
+    padding: 10px 12px;
+    line-height: 1.8;
+}
+
+.toast {
+    color: var(--coop-ink);
+    background-color: var(--coop-paper);
+    border: 1px solid var(--coop-line);
+    border-radius: 8px;
+}

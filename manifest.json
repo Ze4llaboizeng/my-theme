@@ -1,0 +1,18 @@
+{
+  "display_name": "School Co-op Companion",
+  "loading_order": 100,
+  "requires": [],
+  "optional": [],
+  "js": "school-coop/extension/index.js",
+  "css": "school-coop/extension/style.css",
+  "author": "Ze4llaboizeng",
+  "version": "2.0.0",
+  "homePage": "https://github.com/Ze4llaboizeng/my-theme",
+  "auto_update": false,
+  "hooks": {
+    "activate": "onActivate",
+    "enable": "onEnable",
+    "disable": "onDisable",
+    "delete": "onDisable"
+  }
+}

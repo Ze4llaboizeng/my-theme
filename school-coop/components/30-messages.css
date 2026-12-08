@@ -1,0 +1,364 @@
+/* Keep .mes, .mesAvatarWrapper, .mes_block and their native children intact.
+ * Visibility is controlled by SillyTavern, including edit/reasoning/swipe states.
+ */
+#chat .mes:not(.smallSysMes) {
+    --coop-message-accent: var(--coop-pink);
+    position: relative;
+    box-sizing: border-box;
+    flex: 0 0 auto;
+    align-items: flex-start;
+    gap: 15px;
+    width: 100%;
+    min-width: 0;
+    margin: 0 0 28px;
+    padding: 21px 22px 35px;
+    border: 1px solid var(--coop-line);
+    border-top: 3px solid #c99d88;
+    border-radius: 8px 8px 3px 3px;
+    color: var(--coop-ink);
+    background: var(--coop-paper-bright);
+    box-shadow: var(--coop-shadow);
+}
+
+/* A perforated receipt edge, outside the text and pointer hit areas. */
+#chat .mes:not(.smallSysMes)[is_user="false"]::after {
+    content: "";
+    position: absolute;
+    inset-inline: -1px;
+    bottom: -7px;
+    height: 8px;
+    background: linear-gradient(135deg, var(--coop-paper-bright) 40%, #c5b59b 41% 48%, transparent 49%)
+        0 0 / 12px 8px repeat-x;
+    pointer-events: none;
+}
+
+#chat .mes:not(.smallSysMes)[is_user="true"] {
+    --coop-message-accent: var(--coop-green);
+    width: calc(100% - 28px);
+    margin-inline-start: 28px;
+    border-color: #a9b69a;
+    border-top-color: #8fa082;
+    border-radius: 5px 12px 12px 5px;
+    background: linear-gradient(90deg, transparent 0 10px, #bd776b40 10px 11px, transparent 11px),
+        #f1f4e8;
+}
+
+#chat .mes:not(.smallSysMes) > .mesAvatarWrapper {
+    flex: 0 0 56px;
+    min-width: 0;
+    width: 56px;
+    padding: 1px 0 0;
+    text-align: center;
+}
+
+#chat .mes:not(.smallSysMes) .mesAvatarWrapper > .avatar {
+    position: relative;
+    box-sizing: border-box;
+    width: 56px;
+    height: 64px;
+    margin: 0 0 9px;
+    padding: 3px 3px 9px;
+    overflow: visible;
+    border: 1px solid #cdbda2;
+    border-radius: 3px;
+    background: #fffdf6;
+    box-shadow: 1px 3px 0 #6c584e14;
+    transform: rotate(-3deg);
+}
+
+#chat .mes:not(.smallSysMes)[is_user="true"] .mesAvatarWrapper > .avatar {
+    transform: rotate(3deg);
+}
+
+#chat .mes:not(.smallSysMes) .mesAvatarWrapper > .avatar::after {
+    content: "";
+    position: absolute;
+    width: 26px;
+    height: 9px;
+    top: -5px;
+    left: 13px;
+    border-inline: 1px dashed #b7ab8d;
+    background: #dfd4a7ba;
+    transform: rotate(-8deg);
+    pointer-events: none;
+}
+
+#chat .mes:not(.smallSysMes) .avatar img {
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    object-fit: cover;
+    object-position: 50% 25%;
+    border: 0;
+    border-radius: 1px;
+    box-shadow: none;
+}
+
+#chat .mes:not(.smallSysMes) .mesAvatarWrapper :is(.mesIDDisplay, .mes_timer, .tokenCounterDisplay) {
+    width: auto;
+    max-width: 100%;
+    padding: 2px 0;
+    margin: 0;
+    color: var(--coop-muted);
+    font-family: var(--coop-font);
+    font-size: calc(10px * var(--fontScale, 1));
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+    opacity: 1;
+}
+
+#chat .mes:not(.smallSysMes) > .mes_block {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 100%;
+    padding: 0;
+}
+
+#chat .mes:not(.smallSysMes) .ch_name {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 5px 10px;
+    margin-bottom: 13px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed #cdbda2;
+}
+
+#chat .mes:not(.smallSysMes) .ch_name > .flex-container {
+    min-width: 0;
+    flex: 1 1 150px;
+}
+
+#chat .mes:not(.smallSysMes) .ch_name > .flex-container > .flex-container {
+    min-width: 0;
+    column-gap: 9px;
+    row-gap: 2px;
+    flex-wrap: wrap;
+}
+
+#chat .mes:not(.smallSysMes) .name_text {
+    min-width: 0;
+    max-width: 100%;
+    color: var(--coop-ink);
+    font-family: var(--coop-font);
+    font-size: calc(17px * var(--fontScale, 1));
+    line-height: 1.5;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+#chat .mes:not(.smallSysMes) .name_text::before {
+    content: "จดหมายจากร้าน  /  CO-OP NOTE";
+    display: block;
+    margin-bottom: 3px;
+    color: var(--coop-message-accent);
+    font-size: calc(10px * var(--fontScale, 1));
+    line-height: 1.5;
+    letter-spacing: .065em;
+    font-weight: 400;
+}
+
+#chat .mes:not(.smallSysMes)[is_user="true"] .name_text::before {
+    content: "สมุดของฉัน  /  MY NOTEBOOK";
+}
+
+#chat .mes:not(.smallSysMes) .timestamp {
+    max-width: 100%;
+    color: var(--coop-muted);
+    font-size: calc(11px * var(--fontScale, 1));
+    line-height: 1.6;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    opacity: 1;
+}
+
+#chat .mes :is(.mes_buttons, .extraMesButtons, .mes_edit_buttons) {
+    max-width: 100%;
+    min-width: 0;
+    flex-wrap: wrap;
+    gap: 3px;
+    overflow: visible;
+    filter: none;
+}
+
+#chat .mes :is(.mes_buttons, .mes_edit_buttons) {
+    align-self: flex-start;
+    margin: 0;
+    padding: 0;
+}
+
+#chat .mes .mes_buttons:has(.extraMesButtons.visible),
+body.expandMessageActions #chat .mes .mes_buttons {
+    flex: 1 1 100%;
+    justify-content: flex-start;
+    padding: 6px;
+    background: #efe6d6;
+    border-radius: 6px;
+}
+
+#chat .mes .mes_edit_buttons {
+    flex: 1 1 100%;
+    justify-content: flex-end;
+}
+
+#chat .mes :is(.mes_button, .mes_edit_buttons .menu_button) {
+    box-sizing: border-box;
+    min-width: 30px;
+    min-height: 30px;
+    padding: 7px;
+    margin: 0;
+    border-radius: 5px;
+    color: var(--coop-green);
+    font-size: 15px;
+    line-height: 1;
+    text-align: center;
+    opacity: .85;
+    filter: none;
+    text-shadow: none;
+}
+
+#chat .mes :is(.mes_button, .mes_edit_buttons .menu_button):focus-visible {
+    opacity: 1;
+    background: #eadbbf;
+}
+
+#chat .mes:not(.smallSysMes) .mes_text {
+    padding: 0;
+    color: var(--coop-ink);
+    font-family: var(--coop-font);
+    font-size: calc(16.5px * var(--fontScale, 1));
+    font-weight: 400;
+    line-height: 1.95;
+    overflow-wrap: anywhere;
+}
+
+#chat .mes .mes_text p { margin: 0 0 .85em; }
+#chat .mes .mes_text p:last-child { margin-bottom: 0; }
+#chat .mes .mes_text :is(i, em) { color: #56624d; }
+#chat .mes .mes_text q { color: #914455; }
+#chat .mes .mes_text u { color: #8f422e; text-underline-offset: 3px; }
+#chat .mes .mes_text a { color: #355c53; text-decoration: underline; text-underline-offset: 3px; }
+
+#chat .mes .mes_text :is(h1, h2, h3, h4) {
+    color: var(--coop-green);
+    line-height: 1.5;
+    margin-block: 1em .45em;
+}
+
+#chat .mes .mes_text blockquote {
+    margin: .9em 0;
+    padding: 10px 15px;
+    border-inline-start: 3px solid #bd7c75;
+    border-radius: 0 6px 6px 0;
+    background: #f3e8da;
+    color: #715043;
+}
+
+#chat .mes .mes_text :is(ul, ol) { padding-inline-start: 1.5em; }
+#chat .mes .mes_text li + li { margin-top: .3em; }
+
+#chat .mes .mes_text :is(pre, table) {
+    box-sizing: border-box;
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid #d2c3aa;
+    border-radius: 6px;
+    background-color: #f4eedf;
+    scrollbar-width: thin;
+}
+
+#chat .mes .mes_text pre { padding: 12px; }
+#chat .mes .mes_text table { display: block; border-collapse: collapse; }
+#chat .mes .mes_text :is(td, th) { padding: 7px 11px; border-color: #d2c3aa; }
+#chat .mes .mes_text th { color: var(--coop-green); background: #e4e9d8; }
+#chat .mes .mes_text :is(code, tt) { font-family: ui-monospace, Consolas, monospace; font-size: .9em; }
+#chat .mes .mes_text code { color: #6f4a3a; background-color: #f4eedf; }
+#chat .mes .mes_text :is(img, video, iframe) { max-width: 100%; }
+#chat .mes .mes_text :is(img, video) { height: auto; border-radius: 5px; }
+
+#chat .mes :is(.edit_textarea, .reasoning_edit_textarea) {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    padding: 12px;
+    font-family: var(--coop-font);
+    font-size: calc(16px * var(--fontScale, 1));
+    line-height: 1.9;
+    background-color: var(--coop-paper);
+    color: var(--coop-ink);
+    border: 1px solid var(--coop-green);
+    border-radius: 6px;
+}
+
+#chat .mes .mes_reasoning_details {
+    margin: 0 0 14px;
+    padding: 0 10px;
+    border: 1px dashed #b7ad91;
+    border-radius: 6px;
+    background: #f4ecdb;
+}
+
+#chat .mes .mes_reasoning_summary {
+    gap: 3px;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 3px 0;
+}
+
+#chat .mes .mes_reasoning_header {
+    margin: 0;
+    padding-block: 7px;
+    color: #685641;
+    background: transparent;
+    font-family: var(--coop-font);
+    font-size: calc(12px * var(--fontScale, 1));
+    line-height: 1.7;
+    border: 0;
+    box-shadow: none;
+}
+
+#chat .mes .mes_reasoning_header::before {
+    content: "สมุดร่าง";
+    margin-inline-end: 6px;
+    padding: 0 5px;
+    border: 1px solid #ac9573;
+    border-radius: 2px;
+    font-size: .85em;
+}
+
+#chat .mes .mes_reasoning {
+    padding: 9px 12px;
+    margin-bottom: 7px;
+    border: 0;
+    color: #5f5847;
+    font-family: var(--coop-font);
+    font-size: calc(14px * var(--fontScale, 1));
+    line-height: 1.9;
+    background: repeating-linear-gradient(transparent 0 25px, #b7ad9129 25px 26px);
+}
+
+#chat .mes .swipe_left { left: 13px; bottom: 7px; }
+#chat .mes .swipeRightBlock { right: 13px; bottom: 5px; }
+#chat .mes :is(.swipe_left, .swipe_right) {
+    box-sizing: border-box;
+    width: 30px;
+    height: 30px;
+    font-size: 15px;
+    color: var(--coop-green);
+    border: 1px solid #c3b99c;
+    border-radius: 4px 10px 10px 4px;
+    background: #f6efdf;
+    opacity: .8;
+}
+
+#chat .mes .swipes-counter {
+    color: var(--coop-muted);
+    font-size: calc(10px * var(--fontScale, 1));
+    font-variant-numeric: tabular-nums;
+}
+
+#chat .mes.selected {
+    outline: 2px solid var(--coop-pink);
+    outline-offset: -3px;
+}

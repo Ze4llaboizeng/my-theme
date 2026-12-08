@@ -1,0 +1,139 @@
+/* Layout responds to the chat pane, including narrowed desktop windows. */
+@container (max-width: 540px) {
+    #chat .mes:not(.smallSysMes) {
+        gap: 11px;
+        padding: 17px 15px 34px;
+        margin-bottom: 23px;
+    }
+
+    #chat .mes:not(.smallSysMes)[is_user="true"] {
+        width: calc(100% - 10px);
+        margin-inline-start: 10px;
+    }
+
+    #chat .mes:not(.smallSysMes) > .mesAvatarWrapper {
+        flex-basis: 43px;
+        width: 43px;
+    }
+
+    #chat .mes:not(.smallSysMes) .mesAvatarWrapper > .avatar {
+        width: 43px;
+        height: 51px;
+        padding-bottom: 7px;
+    }
+
+    #chat .mes:not(.smallSysMes) .avatar::after {
+        left: 7px;
+    }
+
+    #chat .mes:not(.smallSysMes) .ch_name {
+        gap: 5px;
+    }
+
+    #chat .mes:not(.smallSysMes) .ch_name > .flex-container {
+        flex-basis: 90px;
+    }
+
+    #chat .mes:not(.smallSysMes) .mes_text {
+        font-size: calc(16px * var(--fontScale, 1));
+        line-height: 1.9;
+    }
+}
+
+/* At phone widths avatars stay in a compact header; text gets the whole page. */
+@container (max-width: 360px) {
+    #chat .mes:not(.smallSysMes) {
+        padding-top: 15px;
+    }
+
+    #chat .mes:not(.smallSysMes) > .mesAvatarWrapper {
+        flex-basis: 32px;
+        width: 32px;
+    }
+
+    #chat .mes:not(.smallSysMes) .mesAvatarWrapper > .avatar {
+        width: 32px;
+        height: 40px;
+        padding: 2px 2px 6px;
+    }
+
+    #chat .mes:not(.smallSysMes) .avatar::after { width: 20px; left: 4px; }
+
+    #chat .mes:not(.smallSysMes) > .mes_block {
+        overflow: visible;
+    }
+
+    body:not(.hideChatAvatars) #chat .mes:not(.smallSysMes) :is(.mes_text, .mes_reasoning_details,
+        .mes_media_wrapper, .mes_file_wrapper, .edit_textarea) {
+        margin-inline-start: -43px;
+        max-width: calc(100% + 43px);
+    }
+
+    /* Space for optional per-message metadata avoids covering the full-width text. */
+    #chat .mes:not(.smallSysMes) .ch_name {
+        min-height: max(80px, calc(48px + 3em));
+        margin-bottom: 9px;
+    }
+
+    #chat .mes:not(.smallSysMes) .mesAvatarWrapper :is(.mesIDDisplay, .mes_timer, .tokenCounterDisplay) {
+        font-size: calc(9px * var(--fontScale, 1));
+        padding: 0;
+    }
+
+    #chat .mes:not(.smallSysMes) .name_text { font-size: calc(16px * var(--fontScale, 1)); }
+    #chat .mes:not(.smallSysMes) .name_text::before { font-size: calc(9px * var(--fontScale, 1)); }
+}
+
+@media (max-width: 700px) {
+    :root { --topBarBlockSize: 55px; }
+
+    #top-settings-holder { gap: 3px; padding-inline: 7px; }
+    #top-settings-holder .drawer-icon { height: 39px; padding-block: 8px; }
+    #top-settings-holder .drawer-icon::before { max-width: 29px; }
+    #chat { padding: 14px 12px 22px; }
+
+    #chat::before {
+        min-height: 106px;
+        padding: 20px 38% 20px 16px;
+        margin-bottom: 20px;
+        font-size: calc(13px * var(--fontScale, 1));
+        background-size: auto, 46% auto, auto;
+    }
+
+    #send_form { padding: 8px; }
+    #nonQRFormItems { gap: 5px; }
+    #send_form :is(#leftSendForm, #rightSendForm) { gap: 3px; }
+
+    /* Reserve a full row for typing when extra native controls are enabled. */
+    #send_form:not(.compact) #nonQRFormItems { flex-wrap: wrap; }
+    #send_form:not(.compact) #send_textarea { order: 0; flex: 1 1 100%; min-height: 54px; }
+    #send_form:not(.compact) #leftSendForm { order: 1; flex: 1 1 auto; width: auto; }
+    #send_form:not(.compact) #rightSendForm { order: 2; flex: 1 1 auto; width: auto; justify-content: flex-end; }
+
+    #send_form.compact #nonQRFormItems { flex-wrap: nowrap; }
+    #send_form.compact :is(#leftSendForm, #rightSendForm) { flex-wrap: wrap; width: 36px; }
+    #send_form.compact #send_textarea { order: 2; width: 0; flex: 1 1 0; padding-inline: 9px; }
+    #send_form.compact #rightSendForm { order: 3; }
+    #send_form.compact :is(#options_button, #extensionsMenuButton, #mes_continue,
+        #mes_impersonate, #send_but, #mes_stop) { width: 36px; }
+
+    #character_popup :is(#system_prompt_textarea, #post_history_instructions_textarea) {
+        min-height: 8em;
+    }
+}
+
+@media (max-width: 360px) {
+    #top-settings-holder { gap: 1px; padding-inline: 3px; }
+    #chat { padding-inline: 8px; }
+    #chat::before { font-size: calc(12px * var(--fontScale, 1)); }
+}
+
+@media (pointer: coarse) {
+    #chat .mes :is(.mes_button, .mes_edit_buttons .menu_button) {
+        min-width: 34px;
+        min-height: 34px;
+        padding: 9px;
+    }
+    #send_form :is(#options_button, #extensionsMenuButton, #mes_continue,
+        #mes_impersonate, #send_but, #mes_stop) { min-height: 44px; height: 44px; }
+}

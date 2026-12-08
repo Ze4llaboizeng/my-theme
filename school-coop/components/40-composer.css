@@ -1,0 +1,127 @@
+/* A writing desk. Never force display on send, stop, continue or script buttons. */
+#form_sheld {
+    flex: 0 0 auto;
+    margin: 0;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: var(--coop-panel);
+}
+
+#send_form {
+    box-sizing: border-box;
+    padding: 12px;
+    border: 0;
+    border-top: 3px double #bca98a;
+    border-radius: 0;
+    background: linear-gradient(0deg, #f8f2e5ee, #f8f2e5ee), var(--coop-wall) center 55% / cover;
+    color: var(--coop-ink);
+}
+
+#nonQRFormItems {
+    gap: 8px;
+    align-items: flex-end;
+    min-width: 0;
+}
+
+#send_textarea {
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 52px;
+    padding: 12px 14px;
+    border: 1px solid #b9a88c;
+    /* Native script progress clips the top border; keep its clip-path intact. */
+    border-top: var(--progWidth, 3px) solid var(--progColor, #92befc);
+    border-radius: 7px;
+    background-color: var(--coop-paper-bright);
+    color: var(--coop-ink);
+    font-family: var(--coop-font);
+    font-size: calc(16px * var(--fontScale, 1));
+    line-height: 1.7;
+    text-shadow: none;
+    box-shadow: inset 0 2px 0 #6c584e06;
+}
+
+#send_textarea::placeholder {
+    color: #796858;
+    opacity: 1;
+}
+
+#send_form:has(#send_textarea:focus-visible) {
+    outline: none;
+    box-shadow: inset 0 3px 0 var(--coop-green);
+}
+
+#send_textarea:focus-visible {
+    outline: 2px solid var(--coop-green);
+    outline-offset: -3px;
+}
+
+#send_form :is(#leftSendForm, #rightSendForm) {
+    gap: 4px;
+    min-width: 0;
+    flex-shrink: 0;
+    align-items: center;
+    padding: 3px 0;
+}
+
+#send_form :is(#options_button, #extensionsMenuButton, #mes_continue,
+    #mes_impersonate, #send_but, #mes_stop) {
+    position: relative;
+    box-sizing: border-box;
+    width: 40px;
+    height: 40px;
+    padding: 8px;
+    margin: 0;
+    border: 1px solid #bca98a;
+    border-radius: 7px;
+    color: var(--coop-green);
+    background-color: #f4e7c9;
+    box-shadow: 0 2px 0 #8a775b1c;
+    opacity: 1;
+    filter: none;
+    text-shadow: none;
+    font-size: 20px;
+    line-height: 1;
+}
+
+#send_form :is(#send_but, #mes_stop) {
+    color: var(--coop-ink);
+    background-color: #f0d0bd;
+    border-color: #b3836c;
+}
+
+#send_form #extensionsMenuButton { background-color: #e0e7cd; }
+#send_form #mes_stop > i { font-size: 22px; }
+
+#send_form #options_button { --coop-cell: 0% 66.6667%; }
+#send_form #extensionsMenuButton { --coop-cell: 33.3333% 66.6667%; }
+#send_form #send_but { --coop-cell: 100% 66.6667%; }
+#send_form #mes_continue { --coop-cell: 0% 100%; }
+
+#send_form :is(#options_button, #extensionsMenuButton, #send_but, #mes_continue)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 29px;
+    height: 29px;
+    margin: auto;
+    background: var(--coop-icons) var(--coop-cell) / 400% 400% no-repeat;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+}
+
+#send_form.no-connection {
+    border-top-color: var(--coop-pink);
+}
+
+#send_form .file_attached {
+    min-width: 0;
+    padding: 8px;
+    color: var(--coop-ink);
+    background-color: #e9e3cf;
+    border-radius: 5px;
+}
+
+#dialogue_del_mes {
+    color: var(--coop-ink);
+    background-color: var(--coop-pink-soft);
+}
