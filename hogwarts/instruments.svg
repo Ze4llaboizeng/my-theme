@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="32" viewBox="0 0 480 32" fill="none" stroke="black" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <g>
+    <path d="M12 4h8m-7 0v8L5 24q-2 4 3 4h16q5 0 3-4l-8-12V4M8 20q4-3 8 0t8 0M11 9h10"/>
+    <circle cx="15" cy="23" r="1"/><path d="M25 4v6m-3-3h6"/>
+  </g>
+  <g transform="translate(32)">
+    <path d="M9 4v7m8-7v7M5 11h16v3a8 8 0 1 1-16 0zm8 12c0 8 13 7 13-1m0-13v8m-4-4h8"/>
+  </g>
+  <g transform="translate(64)">
+    <path d="M6 28 22 10M10 23c-1-9 4-16 18-20l-3 9-6 3h4q-4 7-13 8ZM4 28h16"/>
+  </g>
+  <g transform="translate(96)">
+    <path d="M16 9Q11 5 3 6v18q8-1 13 3 5-4 13-3V6q-8-1-13 3v18M7 12l5 1m-5 4 5 1m10-8 1 4 3 1-3 1-1 4-1-4-2-1 2-1Z"/>
+  </g>
+  <g transform="translate(128)">
+    <circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="3"/>
+    <path d="M16 2v8m0 12v8M2 16h8m12 0h8M6 6l6 6m8 8 6 6M6 26l6-6m8-8 6-6"/>
+  </g>
+  <g transform="translate(160)">
+    <rect x="3" y="5" width="26" height="22" rx="3"/><path d="m4 23 8-9 10 13M17 19l5-5 7 8"/>
+    <circle cx="20" cy="10" r="2"/>
+  </g>
+  <g transform="translate(192)">
+    <path d="m16 3 12 7v13l-12 6-12-6V10zM4 10l12 6 12-6M16 16v13M10 7l12 6v6m-12-6 12-6"/>
+  </g>
+  <g transform="translate(224)">
+    <path d="M3 8q13 4 26 0c-1 11-5 17-13 19C8 25 4 19 3 8ZM7 14q4-1 7 3-5 2-7-3Zm18 0q-4-1-7 3 5 2 7-3ZM16 2v5m-2-3h4"/>
+  </g>
+  <g transform="translate(256)">
+    <path d="M6 28V13a10 10 0 0 1 20 0v15zM10 24a6 6 0 0 1 12 0z"/>
+    <circle cx="16" cy="12" r="3.7"/>
+  </g>
+  <g transform="translate(288)">
+    <path d="M4 8h24M4 16h8m8 0h8M4 24h24M16 13l2 3-2 3-2-3z"/>
+  </g>
+  <g transform="translate(320)">
+    <path d="m4 26 16-16 3 3L7 29zm12-12 3 3M25 2v7m-3-4h6M10 5v8m-4-4h8m10 9v8m-4-4h8"/>
+  </g>
+  <g transform="translate(352)">
+    <path d="M14 22 28 4Q26 1 23 4L10 18M3 28c1-5 1-10 7-10l4 4c-1 5-4 6-11 6Z"/>
+  </g>
+  <g transform="translate(384)">
+    <path d="M4 16h22m-9-9 9 9-9 9M5 12l4 4-4 4m6-8 4 4-4 4"/>
+  </g>
+  <g transform="translate(416)">
+    <path d="M3 6h26v20H3zM3 6l13 11L29 6M3 26l9-9m8 0 9 9"/>
+    <circle cx="16" cy="17" r="3" fill="black"/>
+  </g>
+  <g transform="translate(448)">
+    <circle cx="16" cy="16" r="13"/><rect x="11" y="11" width="10" height="10" rx="1" fill="black"/>
+  </g>
+</svg>
